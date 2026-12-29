@@ -1,0 +1,1 @@
+"""Fictional greenhouse monitoring package."""

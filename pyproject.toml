@@ -1,0 +1,6 @@
+[project]
+name = "patchproof"
+version = "0.1.0"
+description = "Explainable Python test-impact analysis and trusted regression benchmark"
+requires-python = ">=3.10"
+dependencies = []

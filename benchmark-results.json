@@ -1,0 +1,3688 @@
+{
+  "methodology": "Actual trusted synthetic fixture mutations; full-suite failures as oracle; independent fixture family authored separately, not a real-world benchmark.",
+  "development": {
+    "cases": 6,
+    "oracle_failure_modules": 14,
+    "full_test_modules": 36,
+    "full_wall_ms": 500.919,
+    "naive": {
+      "detected": 4,
+      "missed": 10,
+      "recall": 0.2857142857142857,
+      "selected_modules": 4,
+      "module_reduction": 0.8888888888888888,
+      "wall_ms": 275.305,
+      "wall_saved_ms": 225.614,
+      "cases_with_missed_failure": 5
+    },
+    "conservative": {
+      "detected": 14,
+      "missed": 0,
+      "recall": 1.0,
+      "selected_modules": 14,
+      "module_reduction": 0.6111111111111112,
+      "wall_ms": 455.079,
+      "wall_saved_ms": 45.84,
+      "cases_with_missed_failure": 0
+    }
+  },
+  "holdout": {
+    "cases": 7,
+    "oracle_failure_modules": 10,
+    "full_test_modules": 42,
+    "full_wall_ms": 488.193,
+    "naive": {
+      "detected": 6,
+      "missed": 4,
+      "recall": 0.6,
+      "selected_modules": 6,
+      "module_reduction": 0.8571428571428572,
+      "wall_ms": 415.475,
+      "wall_saved_ms": 72.718,
+      "cases_with_missed_failure": 4
+    },
+    "conservative": {
+      "detected": 10,
+      "missed": 0,
+      "recall": 1.0,
+      "selected_modules": 23,
+      "module_reduction": 0.45238095238095233,
+      "wall_ms": 493.498,
+      "wall_saved_ms": -5.305,
+      "cases_with_missed_failure": 0
+    }
+  },
+  "limitation_probe": {
+    "cases": 1,
+    "oracle_failure_modules": 2,
+    "full_test_modules": 2,
+    "full_wall_ms": 60.422,
+    "naive": {
+      "detected": 1,
+      "missed": 1,
+      "recall": 0.5,
+      "selected_modules": 1,
+      "module_reduction": 0.5,
+      "wall_ms": 69.324,
+      "wall_saved_ms": -8.902,
+      "cases_with_missed_failure": 1
+    },
+    "conservative": {
+      "detected": 1,
+      "missed": 1,
+      "recall": 0.5,
+      "selected_modules": 1,
+      "module_reduction": 0.5,
+      "wall_ms": 59.338,
+      "wall_saved_ms": 1.084,
+      "cases_with_missed_failure": 1
+    }
+  },
+  "overall": {
+    "cases": 14,
+    "oracle_failure_modules": 26,
+    "full_test_modules": 80,
+    "full_wall_ms": 1049.534,
+    "naive": {
+      "detected": 11,
+      "missed": 15,
+      "recall": 0.4230769230769231,
+      "selected_modules": 11,
+      "module_reduction": 0.8625,
+      "wall_ms": 760.104,
+      "wall_saved_ms": 289.43,
+      "cases_with_missed_failure": 10
+    },
+    "conservative": {
+      "detected": 25,
+      "missed": 1,
+      "recall": 0.9615384615384616,
+      "selected_modules": 38,
+      "module_reduction": 0.525,
+      "wall_ms": 1007.915,
+      "wall_saved_ms": 41.619,
+      "cases_with_missed_failure": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "garden-offset",
+      "family": "garden",
+      "title": "Temperature conversion offset",
+      "slice": "development",
+      "decision": {
+        "changed": [
+          "garden/units.py"
+        ],
+        "naive": [
+          "tests.test_units"
+        ],
+        "selected": [
+          "tests.test_report",
+          "tests.test_units"
+        ],
+        "reasons": {
+          "tests.test_report": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_report",
+              "garden.public",
+              "garden.report",
+              "garden.units"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_units": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_units",
+              "garden.units"
+            ],
+            "message": "Test reaches a changed module through imports."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "garden": "garden/__init__.py",
+            "garden.literal": "garden/literal.py",
+            "garden.math_a": "garden/math_a.py",
+            "garden.math_b": "garden/math_b.py",
+            "garden.public": "garden/public.py",
+            "garden.report": "garden/report.py",
+            "garden.soil": "garden/soil.py",
+            "garden.threshold": "garden/threshold.py",
+            "garden.units": "garden/units.py",
+            "tests": "tests/__init__.py",
+            "tests.test_literal": "tests/test_literal.py",
+            "tests.test_math": "tests/test_math.py",
+            "tests.test_report": "tests/test_report.py",
+            "tests.test_soil": "tests/test_soil.py",
+            "tests.test_threshold": "tests/test_threshold.py",
+            "tests.test_units": "tests/test_units.py"
+          },
+          "edges": {
+            "garden": [],
+            "garden.literal": [
+              "garden",
+              "garden.soil"
+            ],
+            "garden.math_a": [
+              "garden",
+              "garden.math_b"
+            ],
+            "garden.math_b": [
+              "garden",
+              "garden.math_a"
+            ],
+            "garden.public": [
+              "garden",
+              "garden.report"
+            ],
+            "garden.report": [
+              "garden",
+              "garden.threshold",
+              "garden.units"
+            ],
+            "garden.soil": [
+              "garden"
+            ],
+            "garden.threshold": [
+              "garden"
+            ],
+            "garden.units": [
+              "garden"
+            ],
+            "tests": [],
+            "tests.test_literal": [
+              "garden",
+              "garden.literal",
+              "tests"
+            ],
+            "tests.test_math": [
+              "garden",
+              "garden.math_a",
+              "garden.math_b",
+              "tests"
+            ],
+            "tests.test_report": [
+              "garden",
+              "garden.public",
+              "tests"
+            ],
+            "tests.test_soil": [
+              "garden",
+              "garden.soil",
+              "tests"
+            ],
+            "tests.test_threshold": [
+              "garden",
+              "garden.threshold",
+              "tests"
+            ],
+            "tests.test_units": [
+              "garden",
+              "garden.units",
+              "tests"
+            ]
+          },
+          "dynamic": [],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ]
+      },
+      "baseline_tests": 8,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_literal",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.2806669999463338
+          },
+          {
+            "module": "tests.test_math",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.1327299998811213
+          },
+          {
+            "module": "tests.test_report",
+            "tests": 2,
+            "failures": 2,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.1151280000140105
+          },
+          {
+            "module": "tests.test_soil",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.407731999985117
+          },
+          {
+            "module": "tests.test_threshold",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.3384030001143401
+          },
+          {
+            "module": "tests.test_units",
+            "tests": 2,
+            "failures": 2,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 0.6382540000231529
+          }
+        ],
+        "failed": [
+          "tests.test_report",
+          "tests.test_units"
+        ],
+        "tests": 8,
+        "wall_ms": 74.019
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_units",
+            "tests": 2,
+            "failures": 2,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.6653260001930903
+          }
+        ],
+        "failed": [
+          "tests.test_units"
+        ],
+        "tests": 2,
+        "wall_ms": 74.158,
+        "selected": [
+          "tests.test_units"
+        ],
+        "detected": 1,
+        "missed": [
+          "tests.test_report"
+        ],
+        "recall": 0.5,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": -0.139
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_report",
+            "tests": 2,
+            "failures": 2,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.9986399999870628
+          },
+          {
+            "module": "tests.test_units",
+            "tests": 2,
+            "failures": 2,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.149540999904275
+          }
+        ],
+        "failed": [
+          "tests.test_report",
+          "tests.test_units"
+        ],
+        "tests": 4,
+        "wall_ms": 66.177,
+        "selected": [
+          "tests.test_report",
+          "tests.test_units"
+        ],
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 2,
+        "module_reduction": 0.6666666666666667,
+        "wall_saved_ms": 7.842
+      }
+    },
+    {
+      "id": "garden-threshold",
+      "family": "garden",
+      "title": "Boundary warning lost",
+      "slice": "development",
+      "decision": {
+        "changed": [
+          "garden/threshold.py"
+        ],
+        "naive": [
+          "tests.test_threshold"
+        ],
+        "selected": [
+          "tests.test_report",
+          "tests.test_threshold"
+        ],
+        "reasons": {
+          "tests.test_report": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_report",
+              "garden.public",
+              "garden.report",
+              "garden.threshold"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_threshold": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_threshold",
+              "garden.threshold"
+            ],
+            "message": "Test reaches a changed module through imports."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "garden": "garden/__init__.py",
+            "garden.literal": "garden/literal.py",
+            "garden.math_a": "garden/math_a.py",
+            "garden.math_b": "garden/math_b.py",
+            "garden.public": "garden/public.py",
+            "garden.report": "garden/report.py",
+            "garden.soil": "garden/soil.py",
+            "garden.threshold": "garden/threshold.py",
+            "garden.units": "garden/units.py",
+            "tests": "tests/__init__.py",
+            "tests.test_literal": "tests/test_literal.py",
+            "tests.test_math": "tests/test_math.py",
+            "tests.test_report": "tests/test_report.py",
+            "tests.test_soil": "tests/test_soil.py",
+            "tests.test_threshold": "tests/test_threshold.py",
+            "tests.test_units": "tests/test_units.py"
+          },
+          "edges": {
+            "garden": [],
+            "garden.literal": [
+              "garden",
+              "garden.soil"
+            ],
+            "garden.math_a": [
+              "garden",
+              "garden.math_b"
+            ],
+            "garden.math_b": [
+              "garden",
+              "garden.math_a"
+            ],
+            "garden.public": [
+              "garden",
+              "garden.report"
+            ],
+            "garden.report": [
+              "garden",
+              "garden.threshold",
+              "garden.units"
+            ],
+            "garden.soil": [
+              "garden"
+            ],
+            "garden.threshold": [
+              "garden"
+            ],
+            "garden.units": [
+              "garden"
+            ],
+            "tests": [],
+            "tests.test_literal": [
+              "garden",
+              "garden.literal",
+              "tests"
+            ],
+            "tests.test_math": [
+              "garden",
+              "garden.math_a",
+              "garden.math_b",
+              "tests"
+            ],
+            "tests.test_report": [
+              "garden",
+              "garden.public",
+              "tests"
+            ],
+            "tests.test_soil": [
+              "garden",
+              "garden.soil",
+              "tests"
+            ],
+            "tests.test_threshold": [
+              "garden",
+              "garden.threshold",
+              "tests"
+            ],
+            "tests.test_units": [
+              "garden",
+              "garden.units",
+              "tests"
+            ]
+          },
+          "dynamic": [],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ]
+      },
+      "baseline_tests": 8,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_literal",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.0523490000196034
+          },
+          {
+            "module": "tests.test_math",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.7808510001723334
+          },
+          {
+            "module": "tests.test_report",
+            "tests": 2,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.4806700000917772
+          },
+          {
+            "module": "tests.test_soil",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.3022959999725572
+          },
+          {
+            "module": "tests.test_threshold",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 0.43834999996761326
+          },
+          {
+            "module": "tests.test_units",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 2.4766940000517934
+          }
+        ],
+        "failed": [
+          "tests.test_report",
+          "tests.test_threshold"
+        ],
+        "tests": 8,
+        "wall_ms": 71.764
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_threshold",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.072126000030039
+          }
+        ],
+        "failed": [
+          "tests.test_threshold"
+        ],
+        "tests": 1,
+        "wall_ms": 69.574,
+        "selected": [
+          "tests.test_threshold"
+        ],
+        "detected": 1,
+        "missed": [
+          "tests.test_report"
+        ],
+        "recall": 0.5,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": 2.19
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_report",
+            "tests": 2,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.6273149999269663
+          },
+          {
+            "module": "tests.test_threshold",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.0932860000139044
+          }
+        ],
+        "failed": [
+          "tests.test_report",
+          "tests.test_threshold"
+        ],
+        "tests": 3,
+        "wall_ms": 71.965,
+        "selected": [
+          "tests.test_report",
+          "tests.test_threshold"
+        ],
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 2,
+        "module_reduction": 0.6666666666666667,
+        "wall_saved_ms": -0.201
+      }
+    },
+    {
+      "id": "garden-soil",
+      "family": "garden",
+      "title": "Wrong dryness boundary",
+      "slice": "development",
+      "decision": {
+        "changed": [
+          "garden/soil.py"
+        ],
+        "naive": [
+          "tests.test_soil"
+        ],
+        "selected": [
+          "tests.test_literal",
+          "tests.test_soil"
+        ],
+        "reasons": {
+          "tests.test_literal": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_literal",
+              "garden.literal",
+              "garden.soil"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_soil": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_soil",
+              "garden.soil"
+            ],
+            "message": "Test reaches a changed module through imports."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "garden": "garden/__init__.py",
+            "garden.literal": "garden/literal.py",
+            "garden.math_a": "garden/math_a.py",
+            "garden.math_b": "garden/math_b.py",
+            "garden.public": "garden/public.py",
+            "garden.report": "garden/report.py",
+            "garden.soil": "garden/soil.py",
+            "garden.threshold": "garden/threshold.py",
+            "garden.units": "garden/units.py",
+            "tests": "tests/__init__.py",
+            "tests.test_literal": "tests/test_literal.py",
+            "tests.test_math": "tests/test_math.py",
+            "tests.test_report": "tests/test_report.py",
+            "tests.test_soil": "tests/test_soil.py",
+            "tests.test_threshold": "tests/test_threshold.py",
+            "tests.test_units": "tests/test_units.py"
+          },
+          "edges": {
+            "garden": [],
+            "garden.literal": [
+              "garden",
+              "garden.soil"
+            ],
+            "garden.math_a": [
+              "garden",
+              "garden.math_b"
+            ],
+            "garden.math_b": [
+              "garden",
+              "garden.math_a"
+            ],
+            "garden.public": [
+              "garden",
+              "garden.report"
+            ],
+            "garden.report": [
+              "garden",
+              "garden.threshold",
+              "garden.units"
+            ],
+            "garden.soil": [
+              "garden"
+            ],
+            "garden.threshold": [
+              "garden"
+            ],
+            "garden.units": [
+              "garden"
+            ],
+            "tests": [],
+            "tests.test_literal": [
+              "garden",
+              "garden.literal",
+              "tests"
+            ],
+            "tests.test_math": [
+              "garden",
+              "garden.math_a",
+              "garden.math_b",
+              "tests"
+            ],
+            "tests.test_report": [
+              "garden",
+              "garden.public",
+              "tests"
+            ],
+            "tests.test_soil": [
+              "garden",
+              "garden.soil",
+              "tests"
+            ],
+            "tests.test_threshold": [
+              "garden",
+              "garden.threshold",
+              "tests"
+            ],
+            "tests.test_units": [
+              "garden",
+              "garden.units",
+              "tests"
+            ]
+          },
+          "dynamic": [],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ]
+      },
+      "baseline_tests": 8,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_literal",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 12.169711999831634
+          },
+          {
+            "module": "tests.test_math",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 3.441199000008055
+          },
+          {
+            "module": "tests.test_report",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 2.1253559998513083
+          },
+          {
+            "module": "tests.test_soil",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 0.5936909999491036
+          },
+          {
+            "module": "tests.test_threshold",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.2968549999877723
+          },
+          {
+            "module": "tests.test_units",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.6235170001218648
+          }
+        ],
+        "failed": [
+          "tests.test_literal",
+          "tests.test_soil"
+        ],
+        "tests": 8,
+        "wall_ms": 164.998
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_soil",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 3.142171000035887
+          }
+        ],
+        "failed": [
+          "tests.test_soil"
+        ],
+        "tests": 1,
+        "wall_ms": 71.03,
+        "selected": [
+          "tests.test_soil"
+        ],
+        "detected": 1,
+        "missed": [
+          "tests.test_literal"
+        ],
+        "recall": 0.5,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": 93.968
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_literal",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.7409080000779795
+          },
+          {
+            "module": "tests.test_soil",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.2090729999272298
+          }
+        ],
+        "failed": [
+          "tests.test_literal",
+          "tests.test_soil"
+        ],
+        "tests": 2,
+        "wall_ms": 93.504,
+        "selected": [
+          "tests.test_literal",
+          "tests.test_soil"
+        ],
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 2,
+        "module_reduction": 0.6666666666666667,
+        "wall_saved_ms": 71.494
+      }
+    },
+    {
+      "id": "garden-cycle",
+      "family": "garden",
+      "title": "Cycle hides changed multiplier",
+      "slice": "development",
+      "decision": {
+        "changed": [
+          "garden/math_b.py"
+        ],
+        "naive": [],
+        "selected": [
+          "tests.test_math"
+        ],
+        "reasons": {
+          "tests.test_math": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_math",
+              "garden.math_b"
+            ],
+            "message": "Test reaches a changed module through imports."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "garden": "garden/__init__.py",
+            "garden.literal": "garden/literal.py",
+            "garden.math_a": "garden/math_a.py",
+            "garden.math_b": "garden/math_b.py",
+            "garden.public": "garden/public.py",
+            "garden.report": "garden/report.py",
+            "garden.soil": "garden/soil.py",
+            "garden.threshold": "garden/threshold.py",
+            "garden.units": "garden/units.py",
+            "tests": "tests/__init__.py",
+            "tests.test_literal": "tests/test_literal.py",
+            "tests.test_math": "tests/test_math.py",
+            "tests.test_report": "tests/test_report.py",
+            "tests.test_soil": "tests/test_soil.py",
+            "tests.test_threshold": "tests/test_threshold.py",
+            "tests.test_units": "tests/test_units.py"
+          },
+          "edges": {
+            "garden": [],
+            "garden.literal": [
+              "garden",
+              "garden.soil"
+            ],
+            "garden.math_a": [
+              "garden",
+              "garden.math_b"
+            ],
+            "garden.math_b": [
+              "garden",
+              "garden.math_a"
+            ],
+            "garden.public": [
+              "garden",
+              "garden.report"
+            ],
+            "garden.report": [
+              "garden",
+              "garden.threshold",
+              "garden.units"
+            ],
+            "garden.soil": [
+              "garden"
+            ],
+            "garden.threshold": [
+              "garden"
+            ],
+            "garden.units": [
+              "garden"
+            ],
+            "tests": [],
+            "tests.test_literal": [
+              "garden",
+              "garden.literal",
+              "tests"
+            ],
+            "tests.test_math": [
+              "garden",
+              "garden.math_a",
+              "garden.math_b",
+              "tests"
+            ],
+            "tests.test_report": [
+              "garden",
+              "garden.public",
+              "tests"
+            ],
+            "tests.test_soil": [
+              "garden",
+              "garden.soil",
+              "tests"
+            ],
+            "tests.test_threshold": [
+              "garden",
+              "garden.threshold",
+              "tests"
+            ],
+            "tests.test_units": [
+              "garden",
+              "garden.units",
+              "tests"
+            ]
+          },
+          "dynamic": [],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ]
+      },
+      "baseline_tests": 8,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_literal",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.1541690000740346
+          },
+          {
+            "module": "tests.test_math",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.4530979999562987
+          },
+          {
+            "module": "tests.test_report",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.4208180000423454
+          },
+          {
+            "module": "tests.test_soil",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.6558370000675495
+          },
+          {
+            "module": "tests.test_threshold",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.837887999978193
+          },
+          {
+            "module": "tests.test_units",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.7036870001684292
+          }
+        ],
+        "failed": [
+          "tests.test_math"
+        ],
+        "tests": 8,
+        "wall_ms": 63.877
+      },
+      "naive": {
+        "modules": [],
+        "failed": [],
+        "tests": 0,
+        "wall_ms": 0.0,
+        "selected": [],
+        "detected": 0,
+        "missed": [
+          "tests.test_math"
+        ],
+        "recall": 0.0,
+        "selected_modules": 0,
+        "module_reduction": 1.0,
+        "wall_saved_ms": 63.877
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_math",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.7763440000635455
+          }
+        ],
+        "failed": [
+          "tests.test_math"
+        ],
+        "tests": 1,
+        "wall_ms": 68.69,
+        "selected": [
+          "tests.test_math"
+        ],
+        "detected": 1,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": -4.813
+      }
+    },
+    {
+      "id": "garden-reexport",
+      "family": "garden",
+      "title": "Re-exported report logic",
+      "slice": "development",
+      "decision": {
+        "changed": [
+          "garden/report.py"
+        ],
+        "naive": [
+          "tests.test_report"
+        ],
+        "selected": [
+          "tests.test_report"
+        ],
+        "reasons": {
+          "tests.test_report": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_report",
+              "garden.public",
+              "garden.report"
+            ],
+            "message": "Test reaches a changed module through imports."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "garden": "garden/__init__.py",
+            "garden.literal": "garden/literal.py",
+            "garden.math_a": "garden/math_a.py",
+            "garden.math_b": "garden/math_b.py",
+            "garden.public": "garden/public.py",
+            "garden.report": "garden/report.py",
+            "garden.soil": "garden/soil.py",
+            "garden.threshold": "garden/threshold.py",
+            "garden.units": "garden/units.py",
+            "tests": "tests/__init__.py",
+            "tests.test_literal": "tests/test_literal.py",
+            "tests.test_math": "tests/test_math.py",
+            "tests.test_report": "tests/test_report.py",
+            "tests.test_soil": "tests/test_soil.py",
+            "tests.test_threshold": "tests/test_threshold.py",
+            "tests.test_units": "tests/test_units.py"
+          },
+          "edges": {
+            "garden": [],
+            "garden.literal": [
+              "garden",
+              "garden.soil"
+            ],
+            "garden.math_a": [
+              "garden",
+              "garden.math_b"
+            ],
+            "garden.math_b": [
+              "garden",
+              "garden.math_a"
+            ],
+            "garden.public": [
+              "garden",
+              "garden.report"
+            ],
+            "garden.report": [
+              "garden",
+              "garden.threshold",
+              "garden.units"
+            ],
+            "garden.soil": [
+              "garden"
+            ],
+            "garden.threshold": [
+              "garden"
+            ],
+            "garden.units": [
+              "garden"
+            ],
+            "tests": [],
+            "tests.test_literal": [
+              "garden",
+              "garden.literal",
+              "tests"
+            ],
+            "tests.test_math": [
+              "garden",
+              "garden.math_a",
+              "garden.math_b",
+              "tests"
+            ],
+            "tests.test_report": [
+              "garden",
+              "garden.public",
+              "tests"
+            ],
+            "tests.test_soil": [
+              "garden",
+              "garden.soil",
+              "tests"
+            ],
+            "tests.test_threshold": [
+              "garden",
+              "garden.threshold",
+              "tests"
+            ],
+            "tests.test_units": [
+              "garden",
+              "garden.units",
+              "tests"
+            ]
+          },
+          "dynamic": [],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ]
+      },
+      "baseline_tests": 8,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_literal",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.3775170000371872
+          },
+          {
+            "module": "tests.test_math",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.3554869999552466
+          },
+          {
+            "module": "tests.test_report",
+            "tests": 2,
+            "failures": 2,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.2041939998871385
+          },
+          {
+            "module": "tests.test_soil",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.36040400004822004
+          },
+          {
+            "module": "tests.test_threshold",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.27730800002245815
+          },
+          {
+            "module": "tests.test_units",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.31530999990536657
+          }
+        ],
+        "failed": [
+          "tests.test_report"
+        ],
+        "tests": 8,
+        "wall_ms": 59.256
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_report",
+            "tests": 2,
+            "failures": 2,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.432109999972454
+          }
+        ],
+        "failed": [
+          "tests.test_report"
+        ],
+        "tests": 2,
+        "wall_ms": 60.543,
+        "selected": [
+          "tests.test_report"
+        ],
+        "detected": 1,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": -1.287
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_report",
+            "tests": 2,
+            "failures": 2,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.9526839998652576
+          }
+        ],
+        "failed": [
+          "tests.test_report"
+        ],
+        "tests": 2,
+        "wall_ms": 70.167,
+        "selected": [
+          "tests.test_report"
+        ],
+        "detected": 1,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": -10.911
+      }
+    },
+    {
+      "id": "garden-init",
+      "family": "garden",
+      "title": "Package initialiser regression",
+      "slice": "development",
+      "decision": {
+        "changed": [
+          "garden/__init__.py"
+        ],
+        "naive": [],
+        "selected": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ],
+        "reasons": {
+          "tests.test_literal": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_literal",
+              "garden"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_math": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_math",
+              "garden"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_report": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_report",
+              "garden"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_soil": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_soil",
+              "garden"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_threshold": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_threshold",
+              "garden"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_units": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_units",
+              "garden"
+            ],
+            "message": "Test reaches a changed module through imports."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "garden": "garden/__init__.py",
+            "garden.literal": "garden/literal.py",
+            "garden.math_a": "garden/math_a.py",
+            "garden.math_b": "garden/math_b.py",
+            "garden.public": "garden/public.py",
+            "garden.report": "garden/report.py",
+            "garden.soil": "garden/soil.py",
+            "garden.threshold": "garden/threshold.py",
+            "garden.units": "garden/units.py",
+            "tests": "tests/__init__.py",
+            "tests.test_literal": "tests/test_literal.py",
+            "tests.test_math": "tests/test_math.py",
+            "tests.test_report": "tests/test_report.py",
+            "tests.test_soil": "tests/test_soil.py",
+            "tests.test_threshold": "tests/test_threshold.py",
+            "tests.test_units": "tests/test_units.py"
+          },
+          "edges": {
+            "garden": [],
+            "garden.literal": [
+              "garden",
+              "garden.soil"
+            ],
+            "garden.math_a": [
+              "garden",
+              "garden.math_b"
+            ],
+            "garden.math_b": [
+              "garden",
+              "garden.math_a"
+            ],
+            "garden.public": [
+              "garden",
+              "garden.report"
+            ],
+            "garden.report": [
+              "garden",
+              "garden.threshold",
+              "garden.units"
+            ],
+            "garden.soil": [
+              "garden"
+            ],
+            "garden.threshold": [
+              "garden"
+            ],
+            "garden.units": [
+              "garden"
+            ],
+            "tests": [],
+            "tests.test_literal": [
+              "garden",
+              "garden.literal",
+              "tests"
+            ],
+            "tests.test_math": [
+              "garden",
+              "garden.math_a",
+              "garden.math_b",
+              "tests"
+            ],
+            "tests.test_report": [
+              "garden",
+              "garden.public",
+              "tests"
+            ],
+            "tests.test_soil": [
+              "garden",
+              "garden.soil",
+              "tests"
+            ],
+            "tests.test_threshold": [
+              "garden",
+              "garden.threshold",
+              "tests"
+            ],
+            "tests.test_units": [
+              "garden",
+              "garden.units",
+              "tests"
+            ]
+          },
+          "dynamic": [],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ]
+      },
+      "baseline_tests": 8,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_literal",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.5168569998659223,
+            "load_error": "RuntimeError"
+          },
+          {
+            "module": "tests.test_math",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.3396459999294166,
+            "load_error": "RuntimeError"
+          },
+          {
+            "module": "tests.test_report",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.8808879999833152,
+            "load_error": "RuntimeError"
+          },
+          {
+            "module": "tests.test_soil",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.42574600001898943,
+            "load_error": "RuntimeError"
+          },
+          {
+            "module": "tests.test_threshold",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.25068900004043826,
+            "load_error": "RuntimeError"
+          },
+          {
+            "module": "tests.test_units",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.2875279999443592,
+            "load_error": "RuntimeError"
+          }
+        ],
+        "failed": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ],
+        "tests": 0,
+        "wall_ms": 67.005
+      },
+      "naive": {
+        "modules": [],
+        "failed": [],
+        "tests": 0,
+        "wall_ms": 0.0,
+        "selected": [],
+        "detected": 0,
+        "missed": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ],
+        "recall": 0.0,
+        "selected_modules": 0,
+        "module_reduction": 1.0,
+        "wall_saved_ms": 67.005
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_literal",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.5304320000050211,
+            "load_error": "RuntimeError"
+          },
+          {
+            "module": "tests.test_math",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.5272969999623456,
+            "load_error": "RuntimeError"
+          },
+          {
+            "module": "tests.test_report",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.29694499994548096,
+            "load_error": "RuntimeError"
+          },
+          {
+            "module": "tests.test_soil",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.24772299980213575,
+            "load_error": "RuntimeError"
+          },
+          {
+            "module": "tests.test_threshold",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.3210800000488234,
+            "load_error": "RuntimeError"
+          },
+          {
+            "module": "tests.test_units",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.28031399983774463,
+            "load_error": "RuntimeError"
+          }
+        ],
+        "failed": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ],
+        "tests": 0,
+        "wall_ms": 84.576,
+        "selected": [
+          "tests.test_literal",
+          "tests.test_math",
+          "tests.test_report",
+          "tests.test_soil",
+          "tests.test_threshold",
+          "tests.test_units"
+        ],
+        "detected": 6,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 6,
+        "module_reduction": 0.0,
+        "wall_saved_ms": -17.571
+      }
+    },
+    {
+      "id": "media-frames",
+      "family": "media",
+      "title": "Frame count rounding error",
+      "slice": "distinct holdout fixture",
+      "decision": {
+        "changed": [
+          "media/timecode.py"
+        ],
+        "naive": [
+          "tests.test_timecode"
+        ],
+        "selected": [
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ],
+        "reasons": {
+          "tests.test_preset": {
+            "kind": "dynamic_fallback",
+            "path": [
+              "tests.test_preset",
+              "media.preset"
+            ],
+            "message": "Reachable nonliteral dynamic import or execution; keep this test conservatively."
+          },
+          "tests.test_timecode": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_timecode",
+              "media.timecode"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_timeline": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_timeline",
+              "media.api",
+              "media.timeline",
+              "media.timecode"
+            ],
+            "message": "Test reaches a changed module through imports."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "media": "media/__init__.py",
+            "media.api": "media/api.py",
+            "media.audio": "media/audio.py",
+            "media.caption": "media/caption.py",
+            "media.colors": "media/colors.py",
+            "media.preset": "media/preset.py",
+            "media.timecode": "media/timecode.py",
+            "media.timeline": "media/timeline.py",
+            "tests": "tests/__init__.py",
+            "tests.test_audio": "tests/test_audio.py",
+            "tests.test_caption": "tests/test_caption.py",
+            "tests.test_colors": "tests/test_colors.py",
+            "tests.test_preset": "tests/test_preset.py",
+            "tests.test_timecode": "tests/test_timecode.py",
+            "tests.test_timeline": "tests/test_timeline.py"
+          },
+          "edges": {
+            "media": [],
+            "media.api": [
+              "media",
+              "media.timeline"
+            ],
+            "media.audio": [
+              "media"
+            ],
+            "media.caption": [
+              "media"
+            ],
+            "media.colors": [
+              "media"
+            ],
+            "media.preset": [
+              "media"
+            ],
+            "media.timecode": [
+              "media"
+            ],
+            "media.timeline": [
+              "media",
+              "media.timecode"
+            ],
+            "tests": [],
+            "tests.test_audio": [
+              "media",
+              "media.audio",
+              "tests"
+            ],
+            "tests.test_caption": [
+              "media",
+              "media.caption",
+              "tests"
+            ],
+            "tests.test_colors": [
+              "media",
+              "media.colors",
+              "tests"
+            ],
+            "tests.test_preset": [
+              "media",
+              "media.preset",
+              "tests"
+            ],
+            "tests.test_timecode": [
+              "media",
+              "media.timecode",
+              "tests"
+            ],
+            "tests.test_timeline": [
+              "media",
+              "media.api",
+              "tests"
+            ]
+          },
+          "dynamic": [
+            "media.preset"
+          ],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ]
+      },
+      "baseline_tests": 6,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.2079199998424883
+          },
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.46169400002327166
+          },
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.4907689999527065
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.4090550000910298
+          },
+          {
+            "module": "tests.test_timecode",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 0.7823939999980212
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.0565770000994235
+          }
+        ],
+        "failed": [
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ],
+        "tests": 6,
+        "wall_ms": 59.404
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_timecode",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.948054999957094
+          }
+        ],
+        "failed": [
+          "tests.test_timecode"
+        ],
+        "tests": 1,
+        "wall_ms": 71.409,
+        "selected": [
+          "tests.test_timecode"
+        ],
+        "detected": 1,
+        "missed": [
+          "tests.test_timeline"
+        ],
+        "recall": 0.5,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": -12.005
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.4292139999270148
+          },
+          {
+            "module": "tests.test_timecode",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.0473899999396963
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.125596000065343
+          }
+        ],
+        "failed": [
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ],
+        "tests": 3,
+        "wall_ms": 66.769,
+        "selected": [
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ],
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 3,
+        "module_reduction": 0.5,
+        "wall_saved_ms": -7.365
+      }
+    },
+    {
+      "id": "media-plugin",
+      "family": "media",
+      "title": "Dynamic audio plug-in changes",
+      "slice": "distinct holdout fixture",
+      "decision": {
+        "changed": [
+          "media/audio.py"
+        ],
+        "naive": [
+          "tests.test_audio"
+        ],
+        "selected": [
+          "tests.test_audio",
+          "tests.test_preset"
+        ],
+        "reasons": {
+          "tests.test_audio": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_audio",
+              "media.audio"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_preset": {
+            "kind": "dynamic_fallback",
+            "path": [
+              "tests.test_preset",
+              "media.preset"
+            ],
+            "message": "Reachable nonliteral dynamic import or execution; keep this test conservatively."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "media": "media/__init__.py",
+            "media.api": "media/api.py",
+            "media.audio": "media/audio.py",
+            "media.caption": "media/caption.py",
+            "media.colors": "media/colors.py",
+            "media.preset": "media/preset.py",
+            "media.timecode": "media/timecode.py",
+            "media.timeline": "media/timeline.py",
+            "tests": "tests/__init__.py",
+            "tests.test_audio": "tests/test_audio.py",
+            "tests.test_caption": "tests/test_caption.py",
+            "tests.test_colors": "tests/test_colors.py",
+            "tests.test_preset": "tests/test_preset.py",
+            "tests.test_timecode": "tests/test_timecode.py",
+            "tests.test_timeline": "tests/test_timeline.py"
+          },
+          "edges": {
+            "media": [],
+            "media.api": [
+              "media",
+              "media.timeline"
+            ],
+            "media.audio": [
+              "media"
+            ],
+            "media.caption": [
+              "media"
+            ],
+            "media.colors": [
+              "media"
+            ],
+            "media.preset": [
+              "media"
+            ],
+            "media.timecode": [
+              "media"
+            ],
+            "media.timeline": [
+              "media",
+              "media.timecode"
+            ],
+            "tests": [],
+            "tests.test_audio": [
+              "media",
+              "media.audio",
+              "tests"
+            ],
+            "tests.test_caption": [
+              "media",
+              "media.caption",
+              "tests"
+            ],
+            "tests.test_colors": [
+              "media",
+              "media.colors",
+              "tests"
+            ],
+            "tests.test_preset": [
+              "media",
+              "media.preset",
+              "tests"
+            ],
+            "tests.test_timecode": [
+              "media",
+              "media.timecode",
+              "tests"
+            ],
+            "tests.test_timeline": [
+              "media",
+              "media.api",
+              "tests"
+            ]
+          },
+          "dynamic": [
+            "media.preset"
+          ],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ]
+      },
+      "baseline_tests": 6,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 3.3788910000112082
+          },
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.6784600000173668
+          },
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.6220039999789151
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.8249070001274958
+          },
+          {
+            "module": "tests.test_timecode",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.5484459998115199
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.7437819999722706
+          }
+        ],
+        "failed": [
+          "tests.test_audio",
+          "tests.test_preset"
+        ],
+        "tests": 6,
+        "wall_ms": 72.953
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.940860999866345
+          }
+        ],
+        "failed": [
+          "tests.test_audio"
+        ],
+        "tests": 1,
+        "wall_ms": 73.216,
+        "selected": [
+          "tests.test_audio"
+        ],
+        "detected": 1,
+        "missed": [
+          "tests.test_preset"
+        ],
+        "recall": 0.5,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": -0.263
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.501478999898609
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 0.711110999873199
+          }
+        ],
+        "failed": [
+          "tests.test_audio",
+          "tests.test_preset"
+        ],
+        "tests": 2,
+        "wall_ms": 58.67,
+        "selected": [
+          "tests.test_audio",
+          "tests.test_preset"
+        ],
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 2,
+        "module_reduction": 0.6666666666666667,
+        "wall_saved_ms": 14.283
+      }
+    },
+    {
+      "id": "media-caption",
+      "family": "media",
+      "title": "Caption spacing regression",
+      "slice": "distinct holdout fixture",
+      "decision": {
+        "changed": [
+          "media/caption.py"
+        ],
+        "naive": [
+          "tests.test_caption"
+        ],
+        "selected": [
+          "tests.test_caption",
+          "tests.test_preset"
+        ],
+        "reasons": {
+          "tests.test_caption": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_caption",
+              "media.caption"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_preset": {
+            "kind": "dynamic_fallback",
+            "path": [
+              "tests.test_preset",
+              "media.preset"
+            ],
+            "message": "Reachable nonliteral dynamic import or execution; keep this test conservatively."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "media": "media/__init__.py",
+            "media.api": "media/api.py",
+            "media.audio": "media/audio.py",
+            "media.caption": "media/caption.py",
+            "media.colors": "media/colors.py",
+            "media.preset": "media/preset.py",
+            "media.timecode": "media/timecode.py",
+            "media.timeline": "media/timeline.py",
+            "tests": "tests/__init__.py",
+            "tests.test_audio": "tests/test_audio.py",
+            "tests.test_caption": "tests/test_caption.py",
+            "tests.test_colors": "tests/test_colors.py",
+            "tests.test_preset": "tests/test_preset.py",
+            "tests.test_timecode": "tests/test_timecode.py",
+            "tests.test_timeline": "tests/test_timeline.py"
+          },
+          "edges": {
+            "media": [],
+            "media.api": [
+              "media",
+              "media.timeline"
+            ],
+            "media.audio": [
+              "media"
+            ],
+            "media.caption": [
+              "media"
+            ],
+            "media.colors": [
+              "media"
+            ],
+            "media.preset": [
+              "media"
+            ],
+            "media.timecode": [
+              "media"
+            ],
+            "media.timeline": [
+              "media",
+              "media.timecode"
+            ],
+            "tests": [],
+            "tests.test_audio": [
+              "media",
+              "media.audio",
+              "tests"
+            ],
+            "tests.test_caption": [
+              "media",
+              "media.caption",
+              "tests"
+            ],
+            "tests.test_colors": [
+              "media",
+              "media.colors",
+              "tests"
+            ],
+            "tests.test_preset": [
+              "media",
+              "media.preset",
+              "tests"
+            ],
+            "tests.test_timecode": [
+              "media",
+              "media.timecode",
+              "tests"
+            ],
+            "tests.test_timeline": [
+              "media",
+              "media.api",
+              "tests"
+            ]
+          },
+          "dynamic": [
+            "media.preset"
+          ],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ]
+      },
+      "baseline_tests": 6,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.1183920000803482
+          },
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.032552000197029
+          },
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.48006800011535233
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.40591900005892967
+          },
+          {
+            "module": "tests.test_timecode",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.7226420000279177
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.7178840000960918
+          }
+        ],
+        "failed": [
+          "tests.test_caption"
+        ],
+        "tests": 6,
+        "wall_ms": 71.256
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.2882809999155143
+          }
+        ],
+        "failed": [
+          "tests.test_caption"
+        ],
+        "tests": 1,
+        "wall_ms": 59.285,
+        "selected": [
+          "tests.test_caption"
+        ],
+        "detected": 1,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": 11.971
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.947559999938676
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.2263650000932103
+          }
+        ],
+        "failed": [
+          "tests.test_caption"
+        ],
+        "tests": 2,
+        "wall_ms": 68.879,
+        "selected": [
+          "tests.test_caption",
+          "tests.test_preset"
+        ],
+        "detected": 1,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 2,
+        "module_reduction": 0.6666666666666667,
+        "wall_saved_ms": 2.377
+      }
+    },
+    {
+      "id": "media-colors",
+      "family": "media",
+      "title": "Brightness arithmetic",
+      "slice": "distinct holdout fixture",
+      "decision": {
+        "changed": [
+          "media/colors.py"
+        ],
+        "naive": [
+          "tests.test_colors"
+        ],
+        "selected": [
+          "tests.test_colors",
+          "tests.test_preset"
+        ],
+        "reasons": {
+          "tests.test_colors": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_colors",
+              "media.colors"
+            ],
+            "message": "Test reaches a changed module through imports."
+          },
+          "tests.test_preset": {
+            "kind": "dynamic_fallback",
+            "path": [
+              "tests.test_preset",
+              "media.preset"
+            ],
+            "message": "Reachable nonliteral dynamic import or execution; keep this test conservatively."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "media": "media/__init__.py",
+            "media.api": "media/api.py",
+            "media.audio": "media/audio.py",
+            "media.caption": "media/caption.py",
+            "media.colors": "media/colors.py",
+            "media.preset": "media/preset.py",
+            "media.timecode": "media/timecode.py",
+            "media.timeline": "media/timeline.py",
+            "tests": "tests/__init__.py",
+            "tests.test_audio": "tests/test_audio.py",
+            "tests.test_caption": "tests/test_caption.py",
+            "tests.test_colors": "tests/test_colors.py",
+            "tests.test_preset": "tests/test_preset.py",
+            "tests.test_timecode": "tests/test_timecode.py",
+            "tests.test_timeline": "tests/test_timeline.py"
+          },
+          "edges": {
+            "media": [],
+            "media.api": [
+              "media",
+              "media.timeline"
+            ],
+            "media.audio": [
+              "media"
+            ],
+            "media.caption": [
+              "media"
+            ],
+            "media.colors": [
+              "media"
+            ],
+            "media.preset": [
+              "media"
+            ],
+            "media.timecode": [
+              "media"
+            ],
+            "media.timeline": [
+              "media",
+              "media.timecode"
+            ],
+            "tests": [],
+            "tests.test_audio": [
+              "media",
+              "media.audio",
+              "tests"
+            ],
+            "tests.test_caption": [
+              "media",
+              "media.caption",
+              "tests"
+            ],
+            "tests.test_colors": [
+              "media",
+              "media.colors",
+              "tests"
+            ],
+            "tests.test_preset": [
+              "media",
+              "media.preset",
+              "tests"
+            ],
+            "tests.test_timecode": [
+              "media",
+              "media.timecode",
+              "tests"
+            ],
+            "tests.test_timeline": [
+              "media",
+              "media.api",
+              "tests"
+            ]
+          },
+          "dynamic": [
+            "media.preset"
+          ],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ]
+      },
+      "baseline_tests": 6,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.0507160000088334
+          },
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.5590060000031372
+          },
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.0041279999768449
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.486060000184807
+          },
+          {
+            "module": "tests.test_timecode",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.39408799989359977
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.5321959999946557
+          }
+        ],
+        "failed": [
+          "tests.test_colors"
+        ],
+        "tests": 6,
+        "wall_ms": 60.05
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.3264519998301694
+          }
+        ],
+        "failed": [
+          "tests.test_colors"
+        ],
+        "tests": 1,
+        "wall_ms": 58.82,
+        "selected": [
+          "tests.test_colors"
+        ],
+        "detected": 1,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": 1.23
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.9660579998799221
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.6297170000143524
+          }
+        ],
+        "failed": [
+          "tests.test_colors"
+        ],
+        "tests": 2,
+        "wall_ms": 76.946,
+        "selected": [
+          "tests.test_colors",
+          "tests.test_preset"
+        ],
+        "detected": 1,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 2,
+        "module_reduction": 0.6666666666666667,
+        "wall_saved_ms": -16.896
+      }
+    },
+    {
+      "id": "media-reexport",
+      "family": "media",
+      "title": "Timeline duration regression",
+      "slice": "distinct holdout fixture",
+      "decision": {
+        "changed": [
+          "media/timeline.py"
+        ],
+        "naive": [
+          "tests.test_timeline"
+        ],
+        "selected": [
+          "tests.test_preset",
+          "tests.test_timeline"
+        ],
+        "reasons": {
+          "tests.test_preset": {
+            "kind": "dynamic_fallback",
+            "path": [
+              "tests.test_preset",
+              "media.preset"
+            ],
+            "message": "Reachable nonliteral dynamic import or execution; keep this test conservatively."
+          },
+          "tests.test_timeline": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_timeline",
+              "media.api",
+              "media.timeline"
+            ],
+            "message": "Test reaches a changed module through imports."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "media": "media/__init__.py",
+            "media.api": "media/api.py",
+            "media.audio": "media/audio.py",
+            "media.caption": "media/caption.py",
+            "media.colors": "media/colors.py",
+            "media.preset": "media/preset.py",
+            "media.timecode": "media/timecode.py",
+            "media.timeline": "media/timeline.py",
+            "tests": "tests/__init__.py",
+            "tests.test_audio": "tests/test_audio.py",
+            "tests.test_caption": "tests/test_caption.py",
+            "tests.test_colors": "tests/test_colors.py",
+            "tests.test_preset": "tests/test_preset.py",
+            "tests.test_timecode": "tests/test_timecode.py",
+            "tests.test_timeline": "tests/test_timeline.py"
+          },
+          "edges": {
+            "media": [],
+            "media.api": [
+              "media",
+              "media.timeline"
+            ],
+            "media.audio": [
+              "media"
+            ],
+            "media.caption": [
+              "media"
+            ],
+            "media.colors": [
+              "media"
+            ],
+            "media.preset": [
+              "media"
+            ],
+            "media.timecode": [
+              "media"
+            ],
+            "media.timeline": [
+              "media",
+              "media.timecode"
+            ],
+            "tests": [],
+            "tests.test_audio": [
+              "media",
+              "media.audio",
+              "tests"
+            ],
+            "tests.test_caption": [
+              "media",
+              "media.caption",
+              "tests"
+            ],
+            "tests.test_colors": [
+              "media",
+              "media.colors",
+              "tests"
+            ],
+            "tests.test_preset": [
+              "media",
+              "media.preset",
+              "tests"
+            ],
+            "tests.test_timecode": [
+              "media",
+              "media.timecode",
+              "tests"
+            ],
+            "tests.test_timeline": [
+              "media",
+              "media.api",
+              "tests"
+            ]
+          },
+          "dynamic": [
+            "media.preset"
+          ],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ]
+      },
+      "baseline_tests": 6,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.9465110001656285
+          },
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.48498800015295274
+          },
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.8621129998118704
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.8025309998629382
+          },
+          {
+            "module": "tests.test_timecode",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.7695799999964947
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 0.8970280000539788
+          }
+        ],
+        "failed": [
+          "tests.test_timeline"
+        ],
+        "tests": 6,
+        "wall_ms": 74.36
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_timeline",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.099668000028032
+          }
+        ],
+        "failed": [
+          "tests.test_timeline"
+        ],
+        "tests": 1,
+        "wall_ms": 74.747,
+        "selected": [
+          "tests.test_timeline"
+        ],
+        "detected": 1,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": -0.387
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.5598879999743076
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.6080689999853348
+          }
+        ],
+        "failed": [
+          "tests.test_timeline"
+        ],
+        "tests": 2,
+        "wall_ms": 65.582,
+        "selected": [
+          "tests.test_preset",
+          "tests.test_timeline"
+        ],
+        "detected": 1,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 2,
+        "module_reduction": 0.6666666666666667,
+        "wall_saved_ms": 8.778
+      }
+    },
+    {
+      "id": "media-rename",
+      "family": "media",
+      "title": "Module renamed without updating re-export",
+      "slice": "distinct holdout fixture",
+      "decision": {
+        "changed": [
+          "media/api.py",
+          "media/renamed_api.py"
+        ],
+        "naive": [],
+        "selected": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ],
+        "reasons": {
+          "tests.test_audio": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_audio"
+            ],
+            "message": "Unknown, removed or non-Python changed path: media/api.py"
+          },
+          "tests.test_caption": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_caption"
+            ],
+            "message": "Unknown, removed or non-Python changed path: media/api.py"
+          },
+          "tests.test_colors": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_colors"
+            ],
+            "message": "Unknown, removed or non-Python changed path: media/api.py"
+          },
+          "tests.test_preset": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_preset"
+            ],
+            "message": "Unknown, removed or non-Python changed path: media/api.py"
+          },
+          "tests.test_timecode": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_timecode"
+            ],
+            "message": "Unknown, removed or non-Python changed path: media/api.py"
+          },
+          "tests.test_timeline": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_timeline"
+            ],
+            "message": "Unknown, removed or non-Python changed path: media/api.py"
+          }
+        },
+        "fallback": [
+          "Unknown, removed or non-Python changed path: media/api.py"
+        ],
+        "graph": {
+          "modules": {
+            "media": "media/__init__.py",
+            "media.audio": "media/audio.py",
+            "media.caption": "media/caption.py",
+            "media.colors": "media/colors.py",
+            "media.preset": "media/preset.py",
+            "media.renamed_api": "media/renamed_api.py",
+            "media.timecode": "media/timecode.py",
+            "media.timeline": "media/timeline.py",
+            "tests": "tests/__init__.py",
+            "tests.test_audio": "tests/test_audio.py",
+            "tests.test_caption": "tests/test_caption.py",
+            "tests.test_colors": "tests/test_colors.py",
+            "tests.test_preset": "tests/test_preset.py",
+            "tests.test_timecode": "tests/test_timecode.py",
+            "tests.test_timeline": "tests/test_timeline.py"
+          },
+          "edges": {
+            "media": [],
+            "media.audio": [
+              "media"
+            ],
+            "media.caption": [
+              "media"
+            ],
+            "media.colors": [
+              "media"
+            ],
+            "media.preset": [
+              "media"
+            ],
+            "media.renamed_api": [
+              "media",
+              "media.timeline"
+            ],
+            "media.timecode": [
+              "media"
+            ],
+            "media.timeline": [
+              "media",
+              "media.timecode"
+            ],
+            "tests": [],
+            "tests.test_audio": [
+              "media",
+              "media.audio",
+              "tests"
+            ],
+            "tests.test_caption": [
+              "media",
+              "media.caption",
+              "tests"
+            ],
+            "tests.test_colors": [
+              "media",
+              "media.colors",
+              "tests"
+            ],
+            "tests.test_preset": [
+              "media",
+              "media.preset",
+              "tests"
+            ],
+            "tests.test_timecode": [
+              "media",
+              "media.timecode",
+              "tests"
+            ],
+            "tests.test_timeline": [
+              "media",
+              "tests"
+            ]
+          },
+          "dynamic": [
+            "media.preset"
+          ],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ]
+      },
+      "baseline_tests": 6,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.9912240000176098
+          },
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.5028099999435653
+          },
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.7545109999682609
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.8198929999707616
+          },
+          {
+            "module": "tests.test_timecode",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.48482800002602744
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 1.1701589999120188
+          }
+        ],
+        "failed": [
+          "tests.test_timeline"
+        ],
+        "tests": 6,
+        "wall_ms": 88.349
+      },
+      "naive": {
+        "modules": [],
+        "failed": [],
+        "tests": 0,
+        "wall_ms": 0.0,
+        "selected": [],
+        "detected": 0,
+        "missed": [
+          "tests.test_timeline"
+        ],
+        "recall": 0.0,
+        "selected_modules": 0,
+        "module_reduction": 1.0,
+        "wall_saved_ms": 88.349
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.7907899998590437
+          },
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.5490169999120553
+          },
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 2.69632399999864
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.49340299983668956
+          },
+          {
+            "module": "tests.test_timecode",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.5074489999969956
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 1,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 1.3990170000397484
+          }
+        ],
+        "failed": [
+          "tests.test_timeline"
+        ],
+        "tests": 6,
+        "wall_ms": 77.918,
+        "selected": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ],
+        "detected": 1,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 6,
+        "module_reduction": 0.0,
+        "wall_saved_ms": 10.431
+      }
+    },
+    {
+      "id": "reflect-alias",
+      "family": "reflect",
+      "title": "Reflective import alias (known limitation)",
+      "slice": "post-holdout limitation probe",
+      "decision": {
+        "changed": [
+          "reflect/settings.py"
+        ],
+        "naive": [
+          "tests.test_settings"
+        ],
+        "selected": [
+          "tests.test_settings"
+        ],
+        "reasons": {
+          "tests.test_settings": {
+            "kind": "static_path",
+            "path": [
+              "tests.test_settings",
+              "reflect.settings"
+            ],
+            "message": "Test reaches a changed module through imports."
+          }
+        },
+        "fallback": [],
+        "graph": {
+          "modules": {
+            "reflect": "reflect/__init__.py",
+            "reflect.adapter": "reflect/adapter.py",
+            "reflect.settings": "reflect/settings.py",
+            "tests": "tests/__init__.py",
+            "tests.test_indirect": "tests/test_indirect.py",
+            "tests.test_settings": "tests/test_settings.py"
+          },
+          "edges": {
+            "reflect": [],
+            "reflect.adapter": [
+              "reflect"
+            ],
+            "reflect.settings": [
+              "reflect"
+            ],
+            "tests": [],
+            "tests.test_indirect": [
+              "reflect",
+              "reflect.adapter",
+              "tests"
+            ],
+            "tests.test_settings": [
+              "reflect",
+              "reflect.settings",
+              "tests"
+            ]
+          },
+          "dynamic": [],
+          "parse_errors": []
+        },
+        "all_tests": [
+          "tests.test_indirect",
+          "tests.test_settings"
+        ]
+      },
+      "baseline_tests": 2,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_indirect",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.7698520000521967
+          },
+          {
+            "module": "tests.test_settings",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 0.6319320000329753
+          }
+        ],
+        "failed": [
+          "tests.test_indirect",
+          "tests.test_settings"
+        ],
+        "tests": 2,
+        "wall_ms": 60.422
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_settings",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 1.0577790001207177
+          }
+        ],
+        "failed": [
+          "tests.test_settings"
+        ],
+        "tests": 1,
+        "wall_ms": 69.324,
+        "selected": [
+          "tests.test_settings"
+        ],
+        "detected": 1,
+        "missed": [
+          "tests.test_indirect"
+        ],
+        "recall": 0.5,
+        "selected_modules": 1,
+        "module_reduction": 0.5,
+        "wall_saved_ms": -8.902
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_settings",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "passed": false,
+            "test_ms": 2.1710109999730776
+          }
+        ],
+        "failed": [
+          "tests.test_settings"
+        ],
+        "tests": 1,
+        "wall_ms": 59.338,
+        "selected": [
+          "tests.test_settings"
+        ],
+        "detected": 1,
+        "missed": [
+          "tests.test_indirect"
+        ],
+        "recall": 0.5,
+        "selected_modules": 1,
+        "module_reduction": 0.5,
+        "wall_saved_ms": 1.084
+      }
+    },
+    {
+      "id": "media-parse",
+      "family": "media",
+      "title": "Malformed changed source",
+      "slice": "distinct holdout fixture",
+      "decision": {
+        "changed": [
+          "media/timecode.py"
+        ],
+        "naive": [
+          "tests.test_timecode"
+        ],
+        "selected": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ],
+        "reasons": {
+          "tests.test_audio": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_audio"
+            ],
+            "message": "A source file could not be parsed; use full suite."
+          },
+          "tests.test_caption": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_caption"
+            ],
+            "message": "A source file could not be parsed; use full suite."
+          },
+          "tests.test_colors": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_colors"
+            ],
+            "message": "A source file could not be parsed; use full suite."
+          },
+          "tests.test_preset": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_preset"
+            ],
+            "message": "A source file could not be parsed; use full suite."
+          },
+          "tests.test_timecode": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_timecode"
+            ],
+            "message": "A source file could not be parsed; use full suite."
+          },
+          "tests.test_timeline": {
+            "kind": "full_fallback",
+            "path": [
+              "tests.test_timeline"
+            ],
+            "message": "A source file could not be parsed; use full suite."
+          }
+        },
+        "fallback": [
+          "A source file could not be parsed; use full suite."
+        ],
+        "graph": {
+          "modules": {
+            "media": "media/__init__.py",
+            "media.api": "media/api.py",
+            "media.audio": "media/audio.py",
+            "media.caption": "media/caption.py",
+            "media.colors": "media/colors.py",
+            "media.preset": "media/preset.py",
+            "media.timecode": "media/timecode.py",
+            "media.timeline": "media/timeline.py",
+            "tests": "tests/__init__.py",
+            "tests.test_audio": "tests/test_audio.py",
+            "tests.test_caption": "tests/test_caption.py",
+            "tests.test_colors": "tests/test_colors.py",
+            "tests.test_preset": "tests/test_preset.py",
+            "tests.test_timecode": "tests/test_timecode.py",
+            "tests.test_timeline": "tests/test_timeline.py"
+          },
+          "edges": {
+            "media": [],
+            "media.api": [
+              "media",
+              "media.timeline"
+            ],
+            "media.audio": [
+              "media"
+            ],
+            "media.caption": [
+              "media"
+            ],
+            "media.colors": [
+              "media"
+            ],
+            "media.preset": [
+              "media"
+            ],
+            "media.timecode": [
+              "media"
+            ],
+            "media.timeline": [
+              "media",
+              "media.timecode"
+            ],
+            "tests": [],
+            "tests.test_audio": [
+              "media",
+              "media.audio",
+              "tests"
+            ],
+            "tests.test_caption": [
+              "media",
+              "media.caption",
+              "tests"
+            ],
+            "tests.test_colors": [
+              "media",
+              "media.colors",
+              "tests"
+            ],
+            "tests.test_preset": [
+              "media",
+              "media.preset",
+              "tests"
+            ],
+            "tests.test_timecode": [
+              "media",
+              "media.timecode",
+              "tests"
+            ],
+            "tests.test_timeline": [
+              "media",
+              "media.api",
+              "tests"
+            ]
+          },
+          "dynamic": [
+            "media.preset"
+          ],
+          "parse_errors": [
+            "media/timecode.py: SyntaxError"
+          ]
+        },
+        "all_tests": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ]
+      },
+      "baseline_tests": 6,
+      "full": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.0706430000482214
+          },
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.7243350000862847
+          },
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.6631410001318727
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.5861070001174085
+          },
+          {
+            "module": "tests.test_timecode",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.3810529999555001,
+            "load_error": "SyntaxError"
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.5059969998910674,
+            "load_error": "SyntaxError"
+          }
+        ],
+        "failed": [
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ],
+        "tests": 4,
+        "wall_ms": 61.821
+      },
+      "naive": {
+        "modules": [
+          {
+            "module": "tests.test_timecode",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 1.0988349999934144,
+            "load_error": "SyntaxError"
+          }
+        ],
+        "failed": [
+          "tests.test_timecode"
+        ],
+        "tests": 0,
+        "wall_ms": 77.998,
+        "selected": [
+          "tests.test_timecode"
+        ],
+        "detected": 1,
+        "missed": [
+          "tests.test_timeline"
+        ],
+        "recall": 0.5,
+        "selected_modules": 1,
+        "module_reduction": 0.8333333333333334,
+        "wall_saved_ms": -16.177
+      },
+      "conservative": {
+        "modules": [
+          {
+            "module": "tests.test_audio",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.8728029999929277
+          },
+          {
+            "module": "tests.test_caption",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.49798100008047186
+          },
+          {
+            "module": "tests.test_colors",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 0.38882700005160586
+          },
+          {
+            "module": "tests.test_preset",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "passed": true,
+            "test_ms": 1.9289510000817245
+          },
+          {
+            "module": "tests.test_timecode",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.5073500001344655,
+            "load_error": "SyntaxError"
+          },
+          {
+            "module": "tests.test_timeline",
+            "tests": 0,
+            "failures": 0,
+            "errors": 1,
+            "passed": false,
+            "test_ms": 0.45423000005939684,
+            "load_error": "SyntaxError"
+          }
+        ],
+        "failed": [
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ],
+        "tests": 4,
+        "wall_ms": 78.734,
+        "selected": [
+          "tests.test_audio",
+          "tests.test_caption",
+          "tests.test_colors",
+          "tests.test_preset",
+          "tests.test_timecode",
+          "tests.test_timeline"
+        ],
+        "detected": 2,
+        "missed": [],
+        "recall": 1.0,
+        "selected_modules": 6,
+        "module_reduction": 0.0,
+        "wall_saved_ms": -16.913
+      }
+    }
+  ]
+}

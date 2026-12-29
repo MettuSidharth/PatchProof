@@ -1,0 +1,1 @@
+"""Fictional clip metadata toolkit."""

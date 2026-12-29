@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 740" width="1240" height="740" role="img" aria-labelledby="title desc">
+<title id="title">PatchProof test impact workflow</title><desc id="desc">Actual fictional garden-offset mutation. Both test_units and test_report fail in the full suite. The naive filename selector chooses only test_units; graph selection follows test_report, garden.public, garden.report, garden.units and catches both.</desc>
+<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f1e6"/><stop offset="1" stop-color="#e2e9d1"/></linearGradient></defs>
+<rect width="1240" height="740" rx="35" fill="url(#paper)"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#252b23">
+<rect x="43" y="37" width="32" height="32" rx="8" fill="#293b2b"/><path d="m50 53 6 6 12-13" stroke="#dbe8a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="85" y="60" font-size="25" font-weight="700" letter-spacing="-1.4">PatchProof</text><text x="1051" y="58" font-size="11" font-weight="700" letter-spacing="2" fill="#526746">ACTUAL FIXTURE RUN</text>
+<text x="44" y="130" font-size="65" letter-spacing="-4.8" font-weight="700">Change a file.</text><text x="44" y="199" font-family="Georgia,serif" font-style="italic" font-size="64" letter-spacing="-2.7" fill="#385d40">Know what to test.</text>
+<text x="835" y="135" font-size="17" fill="#55604d">One planted conversion regression.</text><text x="835" y="160" font-size="17" fill="#55604d">Two actual failing test modules.</text>
+<rect x="44" y="231" width="1152" height="103" rx="19" fill="#fcfcf5" stroke="#c7d0b9"/>
+<text x="64" y="259" font-size="11" letter-spacing="1.1" font-weight="700" fill="#536b43">01 / CHANGED SOURCE</text>
+<text x="64" y="294" font-family="Consolas, monospace" font-size="21" font-weight="700">garden/units.py</text>
+<rect x="340" y="269" width="292" height="37" rx="9" fill="#e7ebdf"/><text x="356" y="294" font-family="Consolas, monospace" font-size="18">value * 9 / 5 + 32</text>
+<path d="M655 288h60m-9-8 9 8-9 8" stroke="#63775b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="736" y="269" width="292" height="37" rx="9" fill="#f8d9ca"/><text x="752" y="294" font-family="Consolas, monospace" font-size="18" fill="#963d2b">value * 9 / 5 + 31</text>
+<text x="44" y="365" font-size="11" letter-spacing="1.2" font-weight="700" fill="#526746">02 / STATIC GRAPH REACHABILITY</text>
+<rect x="44" y="382" width="1152" height="147" rx="18" fill="#fbfcf5" stroke="#ccd4be"/>
+<g font-family="Consolas, monospace" font-size="15" font-weight="700">
+<rect x="65" y="405" width="211" height="40" rx="9" fill="#e8eddc"/><text x="170.5" y="430" text-anchor="middle">tests.test_units</text>
+<rect x="65" y="466" width="211" height="40" rx="9" fill="#e8eddc"/><text x="170.5" y="491" text-anchor="middle">tests.test_report</text>
+<rect x="355" y="466" width="183" height="40" rx="9" fill="#eef0e6" stroke="#c9d1bd"/><text x="446.5" y="491" text-anchor="middle">garden.public</text>
+<rect x="616" y="466" width="183" height="40" rx="9" fill="#eef0e6" stroke="#c9d1bd"/><text x="707.5" y="491" text-anchor="middle">garden.report</text>
+<rect x="915" y="434" width="252" height="46" rx="11" fill="#dce7a8" stroke="#b8c78d"/><text x="1041" y="462" text-anchor="middle">garden.units</text>
+</g>
+<g stroke="#769158" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M276 425 C630 425 665 455 915 455m-8-7 8 7-8 7"/><path d="M276 485 H355m-8-7 8 7-8 7"/><path d="M538 485 H616m-8-7 8 7-8 7"/><path d="M799 485 C850 485 865 455 915 455m-8-7 8 7-8 7"/></g>
+<text x="44" y="556" font-size="11" letter-spacing="1.2" font-weight="700" fill="#526746">03 / ACTUAL FAILURE RECALL</text>
+<rect x="44" y="576" width="560" height="119" rx="20" fill="#fff4ef" stroke="#d8b6a5"/>
+<text x="62" y="605" font-size="17" font-weight="700">Naive file-name match</text><text x="62" y="658" font-size="43" font-weight="700" letter-spacing="-2.5" fill="#a14731">1 / 2</text><text x="186" y="650" font-size="14" fill="#76594d">Caught test_units; missed test_report</text>
+<rect x="636" y="576" width="560" height="119" rx="20" fill="#f0f6df" stroke="#c2d3a2"/>
+<text x="654" y="605" font-size="17" font-weight="700">Dependency-aware selection</text><text x="654" y="658" font-size="43" font-weight="700" letter-spacing="-2.5" fill="#426649">2 / 2</text><text x="779" y="650" font-size="14" fill="#4f6548">Both regression failures caught</text>
+<text x="44" y="719" font-size="12" fill="#65705d">Fictional garden-offset scenario. Actual trusted test runs. Static analysis can still miss reflective dependencies; full CI remains necessary.</text></g></svg>
